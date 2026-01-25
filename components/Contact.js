@@ -45,7 +45,6 @@ export default function Contact() {
             <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">Submit</button>
             {message && <p className="flex justify-center" >{message}</p>}
         </form>
-       
     </main>
   );
 }
