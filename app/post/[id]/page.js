@@ -1,12 +1,17 @@
 import Post from "../../../components/Post";
 
 export async function generateMetadata({ params }) {
-  const id = params.id;
-  const post = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/post/${id}`)
-  .then((res) => res.json());
-
-  return {
-    title: post.title
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/post/${params.id}`,
+      { cache: "no-store" }
+    );
+    const post =await res.json();
+    return {
+      title: post.title
+    };
+  } catch (error) {
+    return { title: "Post" };
   }
 }
 

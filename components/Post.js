@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 
 export default function Post({ params }) {
   
-  const Params = React.use(params);
-  const id = Params.id;
+  const id = params.id;
 
   const [post, setPost] = useState(null);
 
